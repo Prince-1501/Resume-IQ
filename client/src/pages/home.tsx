@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { FileUp, Upload, X, FileText, Star, AlertCircle, Lightbulb, Shield, CheckCircle, Loader2, Mail, ChevronDown } from "lucide-react";
+import { FileUp, Upload, X, FileText, CheckCircle, Loader2, Mail } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -402,43 +402,33 @@ export default function Home() {
             </div>
           </div>
         ) : (
-          <div className="space-y-8">
-            {emailSent && (
-              <Card className="overflow-visible bg-chart-2/5 border-chart-2/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-4">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-chart-2/20">
-                      <CheckCircle className="w-6 h-6 text-chart-2" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg" data-testid="text-email-success">
-                        Your detailed resume report has been sent to your email successfully.
-                      </h3>
-                      <p className="text-muted-foreground">
-                        Check your inbox for the complete analysis with actionable tips.
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            <div className="text-center space-y-6">
+          <div className="max-w-2xl mx-auto space-y-8">
+            <div className="text-center space-y-8">
               <div className="inline-flex items-center justify-center">
                 <div className="relative">
-                  <div className="w-40 h-40 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center">
-                      <div className="text-center">
-                        <span className="text-5xl font-bold" data-testid="text-score">{analysisResult.score}</span>
-                        <span className="text-2xl text-muted-foreground">/100</span>
-                      </div>
+                  <div className={`w-48 h-48 rounded-full flex items-center justify-center border-8 ${
+                    analysisResult.score >= 70 
+                      ? "border-chart-2" 
+                      : analysisResult.score >= 50 
+                      ? "border-chart-4" 
+                      : "border-destructive"
+                  }`}>
+                    <div className="text-center">
+                      <span className={`text-6xl font-bold ${
+                        analysisResult.score >= 70 
+                          ? "text-chart-2" 
+                          : analysisResult.score >= 50 
+                          ? "text-chart-4" 
+                          : "text-destructive"
+                      }`} data-testid="text-score">{analysisResult.score}</span>
+                      <span className="text-2xl text-muted-foreground">/100</span>
                     </div>
                   </div>
                 </div>
               </div>
               <div>
-                <h2 className="text-2xl font-bold">Your Resume Score</h2>
-                <p className="text-muted-foreground mt-1">
+                <h2 className="text-3xl font-bold">Your Resume Score</h2>
+                <p className="text-lg text-muted-foreground mt-2">
                   {analysisResult.score >= 80
                     ? "Excellent! Your resume is well-optimized."
                     : analysisResult.score >= 60
@@ -448,92 +438,40 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card className="overflow-visible">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-chart-2/10">
-                      <Star className="w-5 h-5 text-chart-2" />
-                    </div>
-                    <h3 className="font-semibold text-lg">Strengths</h3>
-                  </div>
-                  <ul className="space-y-3">
-                    {analysisResult.strengths.map((strength, index) => (
-                      <li key={index} className="flex items-start gap-2" data-testid={`text-strength-${index}`}>
-                        <CheckCircle className="w-4 h-4 text-chart-2 mt-0.5 shrink-0" />
-                        <span className="text-sm">{strength}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-
-              <Card className="overflow-visible">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-destructive/10">
-                      <AlertCircle className="w-5 h-5 text-destructive" />
-                    </div>
-                    <h3 className="font-semibold text-lg">Missing Skills</h3>
-                  </div>
-                  <ul className="space-y-3">
-                    {analysisResult.missingSkills.map((skill, index) => (
-                      <li key={index} className="flex items-start gap-2" data-testid={`text-missing-${index}`}>
-                        <AlertCircle className="w-4 h-4 text-destructive mt-0.5 shrink-0" />
-                        <span className="text-sm">{skill}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-
-              <Card className="overflow-visible">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-chart-4/10">
-                      <Lightbulb className="w-5 h-5 text-chart-4" />
-                    </div>
-                    <h3 className="font-semibold text-lg">Improvement Suggestions</h3>
-                  </div>
-                  <ul className="space-y-3">
-                    {analysisResult.suggestions.map((suggestion, index) => (
-                      <li key={index} className="flex items-start gap-2" data-testid={`text-suggestion-${index}`}>
-                        <Lightbulb className="w-4 h-4 text-chart-4 mt-0.5 shrink-0" />
-                        <span className="text-sm">{suggestion}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-
-              <Card className="overflow-visible">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10">
-                      <Shield className="w-5 h-5 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-lg">ATS Optimization</h3>
-                  </div>
-                  <ul className="space-y-3">
-                    {analysisResult.atsFeedback.map((feedback, index) => (
-                      <li key={index} className="flex items-start gap-2" data-testid={`text-ats-${index}`}>
-                        <Shield className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                        <span className="text-sm">{feedback}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-
             <Card className="overflow-visible">
               <CardContent className="p-6">
-                <h3 className="font-semibold text-lg mb-3">Overall Summary</h3>
+                <h3 className="font-semibold text-lg mb-3">Quick Summary</h3>
                 <p className="text-muted-foreground" data-testid="text-summary">
                   {analysisResult.overallSummary}
                 </p>
               </CardContent>
             </Card>
+
+            {emailSent ? (
+              <Card className="overflow-visible bg-chart-2/5 border-chart-2/30">
+                <CardContent className="p-8 text-center space-y-4">
+                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-chart-2/20 mx-auto">
+                    <Mail className="w-8 h-8 text-chart-2" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-xl" data-testid="text-email-success">
+                      Full Report Sent to Your Email
+                    </h3>
+                    <p className="text-muted-foreground mt-2">
+                      Check your inbox for the complete analysis including strengths, missing skills, improvement suggestions, and ATS optimization tips.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : (
+              <Card className="overflow-visible bg-muted/50">
+                <CardContent className="p-6 text-center">
+                  <p className="text-muted-foreground">
+                    We couldn't send the email report, but you can see your score and summary above.
+                  </p>
+                </CardContent>
+              </Card>
+            )}
 
             <div className="flex justify-center">
               <Button
