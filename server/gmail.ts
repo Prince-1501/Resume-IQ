@@ -78,11 +78,13 @@ function generateEmailHtml(analysis: ResumeAnalysisResult, jobRole?: string): st
           <!-- Score Section -->
           <tr>
             <td style="padding: 40px 32px; text-align: center; border-bottom: 1px solid #e5e5e5;">
-              <div style="display: inline-block; width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, ${analysis.score >= 70 ? '#22c55e' : analysis.score >= 50 ? '#eab308' : '#ef4444'} 0%, ${analysis.score >= 70 ? '#16a34a' : analysis.score >= 50 ? '#ca8a04' : '#dc2626'} 100%); padding: 8px;">
-                <div style="width: 100%; height: 100%; border-radius: 50%; background-color: #ffffff; display: flex; align-items: center; justify-content: center;">
-                  <span style="font-size: 42px; font-weight: 800; color: ${analysis.score >= 70 ? '#22c55e' : analysis.score >= 50 ? '#eab308' : '#ef4444'};">${analysis.score}</span>
-                </div>
-              </div>
+              <table cellpadding="0" cellspacing="0" style="margin: 0 auto;">
+                <tr>
+                  <td style="width: 136px; height: 136px; border-radius: 50%; border: 8px solid ${analysis.score >= 70 ? '#22c55e' : analysis.score >= 50 ? '#eab308' : '#ef4444'}; text-align: center; vertical-align: middle;">
+                    <span style="font-size: 42px; font-weight: 800; color: ${analysis.score >= 70 ? '#22c55e' : analysis.score >= 50 ? '#eab308' : '#ef4444'};">${analysis.score}</span>
+                  </td>
+                </tr>
+              </table>
               <p style="margin: 16px 0 0; font-size: 18px; font-weight: 600; color: #171717;">Your Resume Score</p>
               <p style="margin: 8px 0 0; font-size: 14px; color: #737373;">Evaluated ${roleText}</p>
             </td>
