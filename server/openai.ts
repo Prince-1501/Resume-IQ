@@ -50,8 +50,7 @@ Be specific and reference actual content from the resume when possible. Focus on
     async () => {
       try {
         const response = await openai.chat.completions.create({
-          // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
-          model: "gpt-5",
+          model: "gpt-4o",
           messages: [
             {
               role: "system",
@@ -63,11 +62,14 @@ Be specific and reference actual content from the resume when possible. Focus on
             }
           ],
           response_format: { type: "json_object" },
-          max_completion_tokens: 2048,
+          max_tokens: 2048,
         });
+
+        console.log("OpenAI response:", JSON.stringify(response, null, 2));
 
         const content = response.choices[0]?.message?.content;
         if (!content) {
+          console.error("Empty content from AI. Full response:", response);
           throw new Error("No response from AI");
         }
 
