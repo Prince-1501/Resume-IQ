@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import pLimit from "p-limit";
-import pRetry from "p-retry";
+import pRetry, { AbortError } from "p-retry";
 import type { ResumeAnalysisResult } from "@shared/schema";
 
 // This is using Replit's AI Integrations service, which provides OpenAI-compatible API access without requiring your own OpenAI API key.
@@ -90,7 +90,7 @@ Be specific and reference actual content from the resume when possible. Focus on
         if (isRateLimitError(error)) {
           throw error; // Rethrow to trigger p-retry
         }
-        throw new pRetry.AbortError(error);
+        throw new AbortError(error);
       }
     },
     {
